@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2830 Petiscos & Mariscos | Barreiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0f3057;
+            --accent-color: #d4af37;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 8px 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 48, 87, 0.85), rgba(15, 48, 87, 0.85)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1200') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* --- SECTIONS GERIAS --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* --- MENU EM DESTAQUE --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-img {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-item-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .menu-item-info h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .tag-popular {
+            background-color: #e74c3c;
+            color: white;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* --- DETALHES E COMODIDADES --- */
+        .features-bg {
+            background-color: var(--bg-light);
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .feature-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-box ul {
+            list-style: none;
+        }
+
+        .feature-box ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .feature-box ul li i.fa-check { color: #2ecc71; }
+        .feature-box ul li i.fa-times { color: #e74c3c; }
+
+        /* --- RESERVAS --- */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* --- CONTATOS & INFO --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            width: 30px;
+            font-size: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            section { padding: 50px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">2830 <span>Petiscos & Mariscos</span></a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#comodidades">Serviços</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>O Melhor Marisco do Barreiro</h1>
+        <p>Petiscos tradicionais, ambiente acolhedor e marisco sempre fresco. Venha visitar-nos ou faça já a sua reserva!</p>
+        <a href="#reservas" class="btn">Reservar Mesa</a>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Os Nossos Pratos Populares</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1534080564583-6be75777b70a?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <span class="tag-popular">Popular</span>
+                    <h3>Arroz de Marisco</h3>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <span class="tag-popular">Popular</span>
+                    <h3>Camarão ao Alhinho</h3>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <span class="tag-popular">Popular</span>
+                    <h3>Arroz de Lingueirão</h3>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1608897013039-887f21d8c804?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <h3>Açorda de Camarão</h3>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <h3>Bife de Vitela Grelhado</h3>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?q=80&w=400');"></div>
+                <div class="menu-item-info">
+                    <h3>Feijoada de Chocos</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="features-bg" id="comodidades">
+        <section>
+            <h2 class="section-title">O que Oferecemos</h2>
+            <div class="features-container">
+                
+                <div class="feature-box">
+                    <h3><i class="fa-solid fa-wheelchair"></i> Acessibilidade</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Entrada acessível a cadeiras de rodas</li>
+                        <li><i class="fa-solid fa-check"></i> Lugares para cadeiras de rodas</li>
+                        <li><i class="fa-solid fa-check"></i> WC público acessível</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3><i class="fa-solid fa-bell"></i> Opções de Serviço</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Comer no local</li>
+                        <li><i class="fa-solid fa-check"></i> Take-away / Recolha móvel</li>
+                        <li><i class="fa-solid fa-times"></i> Entrega ao domicílio</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3><i class="fa-solid fa-star"></i> Destaques</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Boa lista de vinhos e cervejas</li>
+                        <li><i class="fa-solid fa-check"></i> Ótimas sobremesas e café</li>
+                        <li><i class="fa-solid fa-check"></i> Ambiente acolhedor e casual</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <section id="reservas">
+        <h2 class="section-title">Faça a sua Reserva</h2>
+        <div class="booking-form">
+            <form onsubmit="alert('Obrigado! A sua solicitação de reserva foi enviada. Aguarde a confirmação.'); return false;">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" required placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telemóvel</label>
+                    <input type="tel" id="phone" required placeholder="Ex: 912 345 678">
+                </div>
+                <div class="form-group">
+                    <label for="date">Data</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Hora</label>
+                    <select id="time" required>
+                        <option value="12:30">12:30 (Almoço)</option>
+                        <option value="13:30">13:30 (Almoço)</option>
+                        <option value="20:00">20:00 (Jantar)</option>
+                        <option value="21:30">21:30 (Jantar)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Número de Pessoas</label>
+                    <input type="number" id="guests" min="1" max="20" value="2" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Confirmar Reserva</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="features-bg" id="contactos">
+        <section>
+            <h2 class="section-title">Onde Estamos</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Informações de Contacto</h3>
+                    <br>
+                    <p><i class="fa-solid fa-location-dot"></i> R. Miguel Bombarda 151, 2830-354 Barreiro</p>
+                    <p><i class="fa-solid fa-phone"></i> 21 584 5803</p>
+                    <p><i class="fa-solid fa-clock"></i> Aberto todos os dias • Fecha às 23:00</p>
+                    <p><i class="fa-solid fa-wallet"></i> Preço médio: 15 - 20 € por pessoa</p>
+                </div>
+                <div>
+                    <div style="background-color: #ddd; width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                        <span style="color: #666; font-weight: 600;"><i class="fa-solid fa-map-location-dot"></i> Mapa do Barreiro (Rua Miguel Bombarda)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 2830 Petiscos & Mariscos. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
